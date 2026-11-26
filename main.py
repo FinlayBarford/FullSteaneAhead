@@ -1,23 +1,42 @@
-from qiskit import QuantumCircuit
+from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
 from qiskit.primitives import StatevectorSampler
 from qiskit.visualization import plot_histogram
 from matplotlib import pyplot as plt
 
+numberQubits = 21
+numberQRegisters = 3
+QRegs = [] #A list of all quantum registers
 
-print("Hello world")
 
-qc = QuantumCircuit(21)
-qc.h(0)
-qc.cx(0,1)
-qc.measure_all()
+def init_registers(qNum, qRegNum): #Evenly distributes qubits to registers, ignoring spares
+    for i in range(qRegNum):
+        QRegs.append(QuantumRegister(qNum//qRegNum, 'qr'+ str(i)))
 
-sampler = StatevectorSampler()
-result = sampler.run([qc], shots=1024).result()
-print(result[0].data.meas.get_counts())
+def init_circuit(qNum,qRegNum):
+    init_registers(qNum, qRegNum)
+    qc = QuantumCircuit(*QRegs)
+    return qc
+#def st_enc():
 
-#qc.draw("mpl")
+qc1 = init_circuit(numberQubits,numberQRegisters)
 
-#counts = result[0].data.meas.get_counts()
-#plot_histogram(counts)
+qc1.h(qc1.qregs[0][0])
+qc1.cx(qc1.qregs[0][0],qc1.qregs[1][1])
 
-#plt.show()
+
+qc1.draw("mpl")
+plt.show()
+
+def firstCirc(): # Kept as a reference, remove later on
+    print("Hello world")
+
+    qc = QuantumCircuit(3)
+    qc.h(0)
+    qc.cx(0,1)
+    qc.measure_all()
+
+    sampler = StatevectorSampler()
+    result = sampler.run([qc], shots=1024).result()
+    print(result[0].data.meas.get_counts())
+    qc.draw("mpl")
+    return True
