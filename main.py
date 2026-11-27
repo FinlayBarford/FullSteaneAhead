@@ -5,16 +5,16 @@ from matplotlib import pyplot as plt
 
 numberQubits = 21
 numberQRegisters = 3
-QRegs = [] #A list of all quantum registers
+qRegs = [] #A list of all quantum registers
 
 
 def init_registers(qNum, qRegNum): #Evenly distributes qubits to registers, ignoring spares
     for i in range(qRegNum):
-        QRegs.append(QuantumRegister(qNum//qRegNum, 'qr'+ str(i)))
+        qRegs.append(QuantumRegister(qNum//qRegNum, 'qr'+ str(i)))
 
 def init_circuit(qNum,qRegNum):
     init_registers(qNum, qRegNum)
-    qc = QuantumCircuit(*QRegs)
+    qc = QuantumCircuit(*qRegs)
     return qc
 #def st_enc():
 
