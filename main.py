@@ -19,6 +19,14 @@ def init_circuit(qNum,qRegNum):
     return qc
 #def st_enc():
 
+class LogicalQubit():
+    def __init__(self, register):
+        self.reg = register
+
+    def transversalGate(self, gate):
+        pass
+
+
 qc1 = init_circuit(numberQubits,numberQRegisters)
 
 qc1.h(qc1.qregs[0][0])
