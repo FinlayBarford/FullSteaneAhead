@@ -1,7 +1,10 @@
+import qiskit.circuit.library
 from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
+from qiskit.circuit.library import UnitaryGate, XGate, SGate, HGate, ZGate
 from qiskit.primitives import StatevectorSampler
 from qiskit.visualization import plot_histogram
 from matplotlib import pyplot as plt
+import numpy as np
 
 numberQubits = 21
 numberQRegisters = numberQubits//7
@@ -23,14 +26,37 @@ class LogicalQubit():
     def __init__(self, register):
         self.reg = register
 
-    def transversalGate(self, gate):
-        pass
+    def applyGateAllPhysical(self, gate, circ): # Assumes input gate acts on one qubit
+        for i in range(len(self.reg)):
+            circ.append(gate, [i]) #Whilst it adds them in series, transpiler makes parallel
+        return
 
+    def logicalH(self, circ):
+        self.applyGateAllPhysical(HGate(), circ)
+        return
+
+    def logicalZ(self, circ):
+        self.applyGateAllPhysical(ZGate(), circ)
+        return
+
+    def logicalX(self, circ):
+        self.applyGateAllPhysical(XGate(), circ)
+        return
+
+    def logicalS(self, circ):
+        self.applyGateAllPhysical(SGate().inverse(), circ) #S^dagger, fixes sign issue
+        return
 
 qc1 = init_circuit(numberQubits,numberQRegisters)
 
-qc1.h(qc1.qregs[0][0])
-qc1.cx(qc1.qregs[0][0],qc1.qregs[1][1])
+
+testQubit = LogicalQubit(qc1.qregs[0])
+
+testGate = [[0,1],[1,0]]
+
+U = UnitaryGate(testGate, label="myUnitaryGate")
+
+testQubit.logicalH(qc1)
 
 
 qc1.draw("mpl")
