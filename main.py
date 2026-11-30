@@ -26,9 +26,12 @@ class LogicalQubit():
     def __init__(self, register):
         self.reg = register
 
-    def applyGateAllPhysical(self, gate, circ): # Assumes input gate acts on one qubit
+    # Assumes input gate acts on one qubit
+    def applyGateAllPhysical(self, gate, circ):
         for i in range(len(self.reg)):
-            circ.append(gate, [i]) #Whilst it adds them in series, transpiler makes parallel
+            circ.append(gate, [circ.find_bit(self.reg[i]).index])
+            #Whilst it adds them in series, transpiler makes parallel
+            #Surely not the best way, find_bit may be slow
         return
 
     def logicalH(self, circ):
@@ -47,21 +50,40 @@ class LogicalQubit():
         self.applyGateAllPhysical(SGate().inverse(), circ) #S^dagger, fixes sign issue
         return
 
+    def applyGateSubset(self, gate, indices, circ):
+        #for index in indices:
+            #circ.append(gate, self.reg[index])
+        return
+
+#'''
 qc1 = init_circuit(numberQubits,numberQRegisters)
 
 
 testQubit = LogicalQubit(qc1.qregs[0])
+testQubit2 = LogicalQubit(qc1.qregs[2])
 
 testGate = [[0,1],[1,0]]
 
 U = UnitaryGate(testGate, label="myUnitaryGate")
 
 testQubit.logicalH(qc1)
+testQubit2.logicalZ(qc1)
 
+testQubit.applyGateSubset(XGate(), [0,3,5], qc1)
 
 qc1.draw("mpl")
 plt.show()
+'''
 
+a = QuantumRegister(3)
+b = QuantumRegister(4)
+
+qc = QuantumCircuit(a,b)
+print(qc.find_bit(b[1]).index)
+
+qc.draw("mpl")
+plt.show()
+#'''
 def firstCirc(): # Kept as a reference, remove later on
     print("Hello world")
 
