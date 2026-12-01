@@ -31,7 +31,7 @@ class LogicalQubit():
         for i in range(len(self.reg)):
             circ.append(gate, [circ.find_bit(self.reg[i]).index])
             #Whilst it adds them in series, transpiler makes parallel
-            #Surely not the best way, find_bit may be slow
+            #Surely not the best way, asking circuit to find_bit may be slow
         return
 
     def logicalH(self, circ):
@@ -51,14 +51,18 @@ class LogicalQubit():
         return
 
     def applyGateSubset(self, gate, indices, circ):
-        #for index in indices:
-            #circ.append(gate, self.reg[index])
+        for index in indices:
+            circ.append(gate, [circ.find_bit(self.reg[index]).index])
         return
+
+    #Assumes LogicalQubit is of the state |0^n\rangle
+ #   def createLogicalZero(self):
+#       self.applyGateSubset(IGate() - XGate(), [0,0], qc1)
 
 #'''
 qc1 = init_circuit(numberQubits,numberQRegisters)
 
-
+#print(XGate()^XGate())
 testQubit = LogicalQubit(qc1.qregs[0])
 testQubit2 = LogicalQubit(qc1.qregs[2])
 
